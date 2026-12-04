@@ -1,53 +1,53 @@
+while True:
+    print("\n===== ADVANCED CALCULATOR =====")
+    print("1. Addition (+)")
+    print("2. Subtraction (-)")
+    print("3. Multiplication (*)")
+    print("4. Division (/)")
+    print("5. Power (**)")
+    print("6. Modulus (%)")
+    print("7. Exit")
 
-import math
+    choice = input("Enter your choice (1-7): ")
 
-print("===== ADVANCED CALCULATOR =====")
-print("1. Addition (+)")
-print("2. Subtraction (-)")
-print("3. Multiplication (*)")
-print("4. Division (/)")
-print("5. Power (^)")
-print("6. Square Root")
-print("7. Percentage (%)")
+    if choice == "7":
+        print("Thank you for using Calculator!")
+        break
 
-choice = input("Enter your choice (1-7): ")
+    if choice not in ["1", "2", "3", "4", "5", "6"]:
+        print("Invalid Choice! Please try again.")
+        continue
 
-if choice == "1":
-    a = float(input("Enter first number: "))
-    b = float(input("Enter second number: "))
-    print("Result =", a + b)
+    try:
+        num1 = float(input("Enter first number: "))
+        num2 = float(input("Enter second number: "))
 
-elif choice == "2":
-    a = float(input("Enter first number: "))
-    b = float(input("Enter second number: "))
-    print("Result =", a - b)
+        if choice == "1":
+            result = num1 + num2
+            print("Addition =", result)
 
-elif choice == "3":
-    a = float(input("Enter first number: "))
-    b = float(input("Enter second number: "))
-    print("Result =", a * b)
+        elif choice == "2":
+            result = num1 - num2
+            print("Subtraction =", result)
 
-elif choice == "4":
-    a = float(input("Enter first number: "))
-    b = float(input("Enter second number: "))
-    if b != 0:
-        print("Result =", a / b)
-    else:
-        print("Cannot divide by zero!")
+        elif choice == "3":
+            result = num1 * num2
+            print("Multiplication =", result)
 
-elif choice == "5":
-    a = float(input("Enter number: "))
-    b = float(input("Enter power: "))
-    print("Result =", a ** b)
+        elif choice == "4":
+            if num2 == 0:
+                print("Error! Cannot divide by zero.")
+            else:
+                result = num1 / num2
+                print("Division =", result)
 
-elif choice == "6":
-    a = float(input("Enter number: "))
-    print("Result =", math.sqrt(a))
+        elif choice == "5":
+            result = num1 ** num2
+            print("Power =", result)
 
-elif choice == "7":
-    a = float(input("Enter number: "))
-    b = float(input("Enter percentage: "))
-    print("Result =", a * b / 100)
+        elif choice == "6":
+            result = num1 % num2
+            print("Modulus =", result)
 
-else:
-    print("Invalid Choice")
+    except ValueError:
+        print("Invalid Input! Please enter numbers only.")
